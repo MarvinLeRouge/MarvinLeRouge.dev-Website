@@ -52,3 +52,8 @@
 - [ ] FEAT-013 - Ajouter les études de cas
 - [ ] FEAT-014 - Ajouter la page qualité du portfolio et le badge
 - [ ] FEAT-015 - Ajouter le CV téléchargeable
+
+## Section 7 - Pratiques transverses
+
+- [x] FEAT-025 - Ajouter la page des pratiques transverses
+- [ ] FEAT-026 - Relier les fiches projet à la page des pratiques

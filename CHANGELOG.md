@@ -42,6 +42,7 @@ automatically from Conventional Commits history.
 - Add the Engineering-Radar sheet as a draft
 - Publish the Engineering-Radar sheet
 - Publish the HexaRot sheet
+- Add the cross-project practices page
 
 ### Miscellaneous
 

@@ -36,3 +36,19 @@ describe.each(LOCALES)('UI strings (%s)', (locale) => {
     expect(strings.filter((text) => pattern.test(text))).toEqual([]);
   });
 });
+
+describe('practices page strings', () => {
+  it('lists the same practices in every locale, with the same example repositories', () => {
+    const repos = LOCALES.map((locale) =>
+      UI[locale].practices.items.map((practice) => practice.example.url),
+    );
+    expect(repos[0].length).toBeGreaterThan(0);
+    for (const other of repos) expect(other).toEqual(repos[0]);
+  });
+
+  it('links every example to a repository of the GitHub account', () => {
+    for (const locale of LOCALES)
+      for (const { example } of UI[locale].practices.items)
+        expect(example.url).toBe(`https://github.com/MarvinLeRouge/${example.repo}`);
+  });
+});

@@ -1,7 +1,7 @@
 ---
 import { indexPath } from '../content/projects';
 import { SITE_NAME } from '../i18n/identity';
-import { homePath, type Locale } from '../i18n/locales';
+import { homePath, PRACTICES_PATHS, type Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -11,12 +11,14 @@ interface Props {
   paths?: Readonly<Record<Locale, string>>;
   /** True on the projects index itself. */
   onIndex?: boolean;
+  /** True on the practices page itself. */
+  onPractices?: boolean;
 }
 
-const { locale, paths, onIndex = false } = Astro.props;
+const { locale, paths, onIndex = false, onPractices = false } = Astro.props;
 ---
 
-<!-- Banner of the inner pages: back to the homepage and to the projects index, language switch. -->
+<!-- Banner of the inner pages: homepage, projects index, practices page, language switch. -->
 <header class="sheet-banner">
   <nav class="site-nav" aria-label={UI[locale].projects.navLabel}>
     <a class="site-link" href={homePath(locale)}>
@@ -24,6 +26,9 @@ const { locale, paths, onIndex = false } = Astro.props;
     </a>
     <a href={indexPath(locale)} aria-current={onIndex ? 'page' : undefined}>
       {UI[locale].projects.link}
+    </a>
+    <a href={PRACTICES_PATHS[locale]} aria-current={onPractices ? 'page' : undefined}>
+      {UI[locale].practices.link}
     </a>
   </nav>
   <LanguageSwitcher locale={locale} paths={paths} />

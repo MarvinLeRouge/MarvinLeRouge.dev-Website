@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_PATHS, homePath, isLocale, LOCALES, OG_LOCALES } from '../../../src/i18n/locales';
+import {
+  HOME_PATHS,
+  homePath,
+  isLocale,
+  LOCALES,
+  OG_LOCALES,
+  PRACTICES_PATHS,
+} from '../../../src/i18n/locales';
 
 describe('locales', () => {
   it('serves the default locale at the root and the others under their prefix', () => {
@@ -18,5 +25,10 @@ describe('locales', () => {
 
   it('maps every locale to an Open Graph locale code', () => {
     for (const locale of LOCALES) expect(OG_LOCALES[locale]).toMatch(/^[a-z]{2}_[A-Z]{2}$/);
+  });
+
+  it('serves the practices page under the home path of each locale', () => {
+    for (const locale of LOCALES)
+      expect(PRACTICES_PATHS[locale].startsWith(homePath(locale))).toBe(true);
   });
 });

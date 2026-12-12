@@ -1,0 +1,42 @@
+---
+import { SITE_NAME } from '../i18n/identity';
+import { PRACTICES_PATHS, type Locale } from '../i18n/locales';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteBanner from './SiteBanner.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].practices;
+---
+
+<BaseLayout
+  title={`${t.title} | ${SITE_NAME}`}
+  locale={locale}
+  translations={PRACTICES_PATHS}
+  meta={{
+    description: t.description,
+    image: `/og/home-${locale}.png`,
+    imageAlt: UI[locale].homeMeta.imageAlt,
+  }}
+>
+  <SiteBanner locale={locale} paths={PRACTICES_PATHS} onPractices />
+  <main class="projects-index">
+    <h1>{t.title}</h1>
+    <p class="intro">{t.intro}</p>
+    <ul class="project-list">
+      {t.items.map((practice) => (
+        <li class="practice-card">
+          <h2>{practice.title}</h2>
+          <p>{practice.text}</p>
+          <p class="example">
+            {t.exampleLabel} <a href={practice.example.url}>{practice.example.repo}</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
