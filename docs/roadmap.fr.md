@@ -57,3 +57,7 @@
 
 - [x] FEAT-025 - Ajouter la page des pratiques transverses
 - [ ] FEAT-026 - Relier les fiches projet à la page des pratiques
+
+## Section 8 - Maintenance
+
+- [x] CHORE-004 - Corriger les vulnérabilités npm audit critiques et hautes
