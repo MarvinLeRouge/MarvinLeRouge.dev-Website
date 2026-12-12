@@ -50,6 +50,7 @@ automatically from Conventional Commits history.
 - Add linting, formatting, git hooks and community docs
 - Containerize the site with nginx and self-hosted fonts
 - Ignore codegraph folder
+- Fix the critical and high npm audit findings
 
 ### Testing
 

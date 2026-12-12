@@ -52,3 +52,7 @@
 - [ ] FEAT-013 - Add case studies
 - [ ] FEAT-014 - Add the portfolio quality page and badge
 - [ ] FEAT-015 - Add the downloadable CV
+
+## Section 8 - Maintenance
+
+- [x] CHORE-004 - Fix the critical and high npm audit findings
