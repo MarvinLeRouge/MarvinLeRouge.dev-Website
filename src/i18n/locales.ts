@@ -22,3 +22,9 @@ export function homePath(locale: Locale): string {
 export const HOME_PATHS: Readonly<Record<Locale, string>> = Object.fromEntries(
   LOCALES.map((locale) => [locale, homePath(locale)]),
 ) as Record<Locale, string>;
+
+/** Practices page path per locale. */
+export const PRACTICES_PATHS: Readonly<Record<Locale, string>> = {
+  fr: '/pratiques/',
+  en: '/en/practices/',
+};

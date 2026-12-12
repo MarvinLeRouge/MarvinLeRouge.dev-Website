@@ -37,6 +37,25 @@ interface ProjectsStrings {
   readonly description: string;
 }
 
+/** One shared practice, with a public repository showing it. */
+interface Practice {
+  readonly title: string;
+  readonly text: string;
+  readonly example: { readonly repo: string; readonly url: string };
+}
+
+/** Texts of the cross-project practices page, and of the links leading to it. */
+interface PracticesStrings {
+  /** Label of the link in the banner of the inner pages. */
+  readonly link: string;
+  readonly title: string;
+  readonly intro: string;
+  readonly description: string;
+  /** Label before the example repository of a practice. */
+  readonly exampleLabel: string;
+  readonly items: readonly Practice[];
+}
+
 /** Labels of the project sheet pages. */
 interface SheetStrings {
   /** Accessible name of the view tabs. */
@@ -76,6 +95,7 @@ interface UiStrings {
   readonly homeMeta: PageMeta;
   readonly home: HomeStrings;
   readonly projects: ProjectsStrings;
+  readonly practices: PracticesStrings;
   readonly sheet: SheetStrings;
 }
 
@@ -140,6 +160,59 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
         'Pour chaque projet, deux lectures : une vue recruteur en 30 secondes, une vue lead dev qui détaille les choix techniques.',
       description:
         'Projets de Jean Ceugniet, développeur backend / Data Engineer : vue recruteur et vue technique pour chacun.',
+    },
+    practices: {
+      link: 'Pratiques',
+      title: 'Pratiques',
+      intro:
+        "Les mêmes standards sur tous mes projets, tenus à jour par des chantiers menés sur l'ensemble des dépôts.",
+      description:
+        'Pratiques de Jean Ceugniet, développeur backend / Data Engineer : le socle commun à tous les projets.',
+      exampleLabel: 'Exemple :',
+      items: [
+        {
+          title: 'Hook pre-commit',
+          text: 'Lint, formatage, vérification des types et détection de secrets avant chaque commit.',
+          example: {
+            repo: 'GeoChallenge-Tracker',
+            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
+          },
+        },
+        {
+          title: 'CI bloquante',
+          text: 'Tests et seuil de couverture par partie (backend, frontend), bloquants sur chaque pull request.',
+          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
+        },
+        {
+          title: 'Dépendances',
+          text: 'Dependabot sur chaque dépôt, actions GitHub épinglées par empreinte, mises à jour groupées.',
+          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
+        },
+        {
+          title: 'Parité des environnements',
+          text: 'Docker Compose et reverse proxy Traefik en local comme en production.',
+          example: {
+            repo: 'MarvinLeRouge.dev-Website',
+            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
+          },
+        },
+        {
+          title: 'Workflow Git',
+          text: 'Branche principale protégée, une tâche par branche et par pull request, Conventional Commits, changelog généré.',
+          example: {
+            repo: 'MarvinLeRouge.dev-Website',
+            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
+          },
+        },
+        {
+          title: 'Observabilité',
+          text: 'Suivi des erreurs et logs structurés sur les applications déployées.',
+          example: {
+            repo: 'GeoChallenge-Tracker',
+            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
+          },
+        },
+      ],
     },
     sheet: {
       viewSwitcherLabel: 'Vue de la fiche',
@@ -214,6 +287,59 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
         'Two ways to read each project: a 30-second recruiter view, and a lead dev view detailing the technical choices.',
       description:
         'Projects by Jean Ceugniet, Backend Developer / Data Engineer: a recruiter view and a technical view for each.',
+    },
+    practices: {
+      link: 'Practices',
+      title: 'Practices',
+      intro:
+        'The same standards on all my projects, kept up to date by work run across every repository.',
+      description:
+        'Practices by Jean Ceugniet, Backend Developer / Data Engineer: the baseline shared by every project.',
+      exampleLabel: 'Example:',
+      items: [
+        {
+          title: 'Pre-commit hook',
+          text: 'Lint, formatting, type checking and secret detection before every commit.',
+          example: {
+            repo: 'GeoChallenge-Tracker',
+            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
+          },
+        },
+        {
+          title: 'Blocking CI',
+          text: 'Tests and a coverage threshold per part (backend, frontend), blocking on every pull request.',
+          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
+        },
+        {
+          title: 'Dependencies',
+          text: 'Dependabot on every repository, GitHub Actions pinned by hash, grouped updates.',
+          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
+        },
+        {
+          title: 'Environment parity',
+          text: 'Docker Compose and a Traefik reverse proxy, locally as in production.',
+          example: {
+            repo: 'MarvinLeRouge.dev-Website',
+            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
+          },
+        },
+        {
+          title: 'Git workflow',
+          text: 'Protected main branch, one task per branch and per pull request, Conventional Commits, generated changelog.',
+          example: {
+            repo: 'MarvinLeRouge.dev-Website',
+            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
+          },
+        },
+        {
+          title: 'Observability',
+          text: 'Error tracking and structured logs on the deployed applications.',
+          example: {
+            repo: 'GeoChallenge-Tracker',
+            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
+          },
+        },
+      ],
     },
     sheet: {
       viewSwitcherLabel: 'Sheet view',

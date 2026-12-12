@@ -602,7 +602,8 @@ html[data-sheet-view] .view-title {
   list-style: none;
 }
 
-.project-card {
+.project-card,
+.practice-card {
   position: relative;
   padding: 1rem;
   border: 2px solid #ffc800;
@@ -621,8 +622,10 @@ html[data-sheet-view] .view-title {
   margin-bottom: 0.75rem;
 }
 
-.project-card h2 {
+.project-card h2,
+.practice-card h2 {
   margin-bottom: 0.4rem;
+  color: #ffc800;
   font-family: 'Bebas Neue', monospace;
   font-weight: 400;
   font-size: 1.8rem;
@@ -649,12 +652,14 @@ html[data-sheet-view] .view-title {
   outline-offset: 3px;
 }
 
-.project-card p {
+.project-card p,
+.practice-card p {
   color: #ccc;
   font-size: 0.85rem;
 }
 
-.project-card .keywords {
+.project-card .keywords,
+.practice-card .example {
   margin-top: 0.5rem;
   color: #999;
   font-size: 0.75rem;
@@ -724,6 +729,16 @@ html[data-sheet-view] .view-title {
 }
 
 .lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Practices page: the project cards, without the whole-card link. */
+.practice-card .example a {
+  color: #ffc800;
+}
+
+.practice-card .example a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }

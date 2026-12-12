@@ -53,6 +53,11 @@
 - [ ] FEAT-014 - Add the portfolio quality page and badge
 - [ ] FEAT-015 - Add the downloadable CV
 
+## Section 7 - Cross-project practices
+
+- [x] FEAT-025 - Add the cross-project practices page
+- [ ] FEAT-026 - Link the project sheets to the practices page
+
 ## Section 8 - Maintenance
 
 - [x] CHORE-004 - Fix the critical and high npm audit findings
