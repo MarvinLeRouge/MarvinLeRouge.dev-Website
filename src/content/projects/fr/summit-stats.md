@@ -51,7 +51,7 @@ Ce bug n'existait que dans la stack réelle, hors de portée des tests qui tourn
 
 ### Qualité
 
-Le backend est testé avec Pest, le frontend avec Vitest, et les parcours complets avec Playwright, chacun dans son propre job de CI GitHub Actions. La couverture est suivie séparément par partie sur Codecov, avec un seuil minimal imposé côté backend ; les badges du README donnent les chiffres à jour. PHPStan, Pint et ESLint tournent avant chaque commit et en CI. Un audit sur la grille OWASP Top 10 et ASVS a conduit au durcissement de l'API : limitation des tentatives de connexion, expiration des jetons, CORS restreint, en-têtes de sécurité, lecture des fichiers GPX protégée contre les attaques XML, entrées bornées. Les décisions sont consignées dans des ADR.
+Le backend est testé avec Pest, le frontend avec Vitest, et les parcours complets avec Playwright, chacun dans son propre job de CI GitHub Actions. La couverture est suivie séparément par partie sur Codecov, avec un seuil minimal imposé côté backend ; les badges du README donnent les chiffres à jour. PHPStan, Pint et ESLint tournent avant chaque commit et en CI. Un audit sur la grille OWASP Top 10 et ASVS a conduit au durcissement de l'API : limitation des tentatives de connexion, expiration des jetons, CORS restreint, en-têtes de sécurité, lecture des fichiers GPX protégée contre les attaques XML, entrées bornées. Les décisions sont consignées dans des ADR. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 

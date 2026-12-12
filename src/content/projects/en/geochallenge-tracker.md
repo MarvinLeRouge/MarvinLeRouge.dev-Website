@@ -51,7 +51,7 @@ The fix relies on the country rather than on distance. Reverse geocoding now ret
 
 ### Quality
 
-The backend is tested with pytest, the frontend with Vitest, and both suites run on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. The CI also audits dependencies (pip-audit, npm audit). A full security audit, run against the OWASP Top 10 and ASVS, led to targeted fixes: rate limiting on authentication, refresh token revocation, password hashing moved to Argon2id with transparent migration of existing accounts, a cap on the decompressed size of imported archives. Decisions are recorded in ADRs.
+The backend is tested with pytest, the frontend with Vitest, and both suites run on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. The CI also audits dependencies (pip-audit, npm audit). A full security audit, run against the OWASP Top 10 and ASVS, led to targeted fixes: rate limiting on authentication, refresh token revocation, password hashing moved to Argon2id with transparent migration of existing accounts, a cap on the decompressed size of imported archives. Decisions are recorded in ADRs. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 

@@ -50,7 +50,7 @@ I chose to decode everything, without guessing. The message comes out intact, fo
 
 ### Quality
 
-The backend is tested with Jest, with unit tests and end-to-end API tests, the frontend with Vitest, and everything runs on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. TypeScript runs in strict mode on both sides. A design and usability review led to a series of fixes: the key removed from URLs and downloaded file names, stale results flagged rather than deleted, contrast and keyboard navigation. Production deploys only go out after a successful CI run. Decisions are recorded in ADRs.
+The backend is tested with Jest, with unit tests and end-to-end API tests, the frontend with Vitest, and everything runs on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. TypeScript runs in strict mode on both sides. A design and usability review led to a series of fixes: the key removed from URLs and downloaded file names, stale results flagged rather than deleted, contrast and keyboard navigation. Production deploys only go out after a successful CI run. Decisions are recorded in ADRs. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 
