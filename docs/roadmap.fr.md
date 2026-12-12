@@ -52,3 +52,7 @@
 - [ ] FEAT-013 - Ajouter les études de cas
 - [ ] FEAT-014 - Ajouter la page qualité du portfolio et le badge
 - [ ] FEAT-015 - Ajouter le CV téléchargeable
+
+## Section 8 - Maintenance
+
+- [x] CHORE-004 - Corriger les vulnérabilités npm audit critiques et hautes
