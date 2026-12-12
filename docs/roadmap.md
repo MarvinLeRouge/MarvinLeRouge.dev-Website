@@ -56,7 +56,7 @@
 ## Section 7 - Cross-project practices
 
 - [x] FEAT-025 - Add the cross-project practices page
-- [ ] FEAT-026 - Link the project sheets to the practices page
+- [x] FEAT-026 - Link the project sheets to the practices page
 
 ## Section 8 - Maintenance
 

@@ -51,7 +51,7 @@ J'en ai tiré deux mécanismes. D'abord un pré-filtre : un résultat situé dan
 
 ### Qualité
 
-Les paquets Python sont testés avec pytest et le tableau de bord avec Vitest. La CI GitHub Actions lance chaque suite à chaque modification et impose un seuil de couverture minimal pour chaque paquet. Ruff, mypy, ESLint et Prettier tournent avant chaque commit et en CI. Engineering-Radar s'audite lui-même, plusieurs fois par semaine : ses propres constats alimentent sa roadmap. Les décisions sont consignées dans des ADR.
+Les paquets Python sont testés avec pytest et le tableau de bord avec Vitest. La CI GitHub Actions lance chaque suite à chaque modification et impose un seuil de couverture minimal pour chaque paquet. Ruff, mypy, ESLint et Prettier tournent avant chaque commit et en CI. Engineering-Radar s'audite lui-même, plusieurs fois par semaine : ses propres constats alimentent sa roadmap. Les décisions sont consignées dans des ADR. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 

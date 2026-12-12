@@ -2,9 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEAD_DEV_SECTIONS } from '../../../src/content/project-schema';
-import { LOCALES } from '../../../src/i18n/locales';
+import { LOCALES, PRACTICES_PATHS } from '../../../src/i18n/locales';
 
 const SHEETS_DIR = join(import.meta.dirname, '../../../src/content/projects');
+// Test and template sheets, not real projects.
+const NOT_PROJECTS = new Set(['e2e-fixture.md', 'example.md']);
 
 const sheets = LOCALES.flatMap((locale) =>
   readdirSync(join(SHEETS_DIR, locale))
@@ -12,6 +14,7 @@ const sheets = LOCALES.flatMap((locale) =>
     .map((file) => ({
       locale,
       name: `${locale}/${file}`,
+      project: !NOT_PROJECTS.has(file),
       text: readFileSync(join(SHEETS_DIR, locale, file), 'utf8'),
     })),
 );
@@ -30,7 +33,7 @@ describe('project sheet files', () => {
     expect(body(text)).not.toMatch(/^#{1,2} /m);
   });
 
-  describe.each(sheets)('$name', ({ locale, text }) => {
+  describe.each(sheets)('$name', ({ locale, project, text }) => {
     it('follows the writing rules: no em dash, straight quotes only', () => {
       expect(text).not.toMatch(/[—‘’“”]/);
     });
@@ -51,6 +54,14 @@ describe('project sheet files', () => {
     it('gives every image a text alternative', () => {
       const alts = [...body(text).matchAll(/!\[([^\]]*)\]\(/g)].map(([, alt]) => alt.trim());
       expect(alts.filter((alt) => alt === '')).toEqual([]);
+    });
+
+    it.runIf(project)('links its quality section to the practices page', () => {
+      const quality = LEAD_DEV_SECTIONS[locale][3];
+      const section = body(text)
+        .split(/^### /m)
+        .find((part) => part.startsWith(`${quality}\n`));
+      expect(section).toContain(`](${PRACTICES_PATHS[locale]})`);
     });
   });
 });

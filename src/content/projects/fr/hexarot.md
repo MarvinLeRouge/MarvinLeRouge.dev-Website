@@ -50,7 +50,7 @@ J'ai choisi de tout décoder, sans deviner. Le message ressort intact, suivi du 
 
 ### Qualité
 
-Le backend est testé avec Jest, en tests unitaires et en tests de bout en bout de l'API, le frontend avec Vitest, et tout tourne à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. Le TypeScript est en mode strict des deux côtés. Une revue de conception et d'ergonomie a donné lieu à une série de corrections : la clé retirée des URL et des noms de fichiers téléchargés, les résultats périmés signalés plutôt que supprimés, le contraste et la navigation au clavier. Le déploiement en production ne part qu'après une CI réussie. Les décisions sont consignées dans des ADR.
+Le backend est testé avec Jest, en tests unitaires et en tests de bout en bout de l'API, le frontend avec Vitest, et tout tourne à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. Le TypeScript est en mode strict des deux côtés. Une revue de conception et d'ergonomie a donné lieu à une série de corrections : la clé retirée des URL et des noms de fichiers téléchargés, les résultats périmés signalés plutôt que supprimés, le contraste et la navigation au clavier. Le déploiement en production ne part qu'après une CI réussie. Les décisions sont consignées dans des ADR. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 

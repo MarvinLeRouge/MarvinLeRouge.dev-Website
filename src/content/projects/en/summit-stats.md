@@ -51,7 +51,7 @@ This bug only existed in the real stack, out of reach of tests that ran from the
 
 ### Quality
 
-The backend is tested with Pest, the frontend with Vitest, and the complete flows with Playwright, each in its own GitHub Actions CI job. Coverage is tracked separately per part on Codecov, with a minimum threshold enforced on the backend; the README badges give the current figures. PHPStan, Pint and ESLint run before each commit and in CI. An audit against the OWASP Top 10 and ASVS led to hardening the API: login attempt limiting, token expiry, restricted CORS, security headers, GPX parsing protected against XML attacks, bounded inputs. Decisions are recorded in ADRs.
+The backend is tested with Pest, the frontend with Vitest, and the complete flows with Playwright, each in its own GitHub Actions CI job. Coverage is tracked separately per part on Codecov, with a minimum threshold enforced on the backend; the README badges give the current figures. PHPStan, Pint and ESLint run before each commit and in CI. An audit against the OWASP Top 10 and ASVS led to hardening the API: login attempt limiting, token expiry, restricted CORS, security headers, GPX parsing protected against XML attacks, bounded inputs. Decisions are recorded in ADRs. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 

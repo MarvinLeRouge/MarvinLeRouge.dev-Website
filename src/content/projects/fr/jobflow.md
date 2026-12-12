@@ -49,7 +49,7 @@ La faille n'était donc pas dans le garde-fou, mais dans l'hypothèse qu'il prot
 
 ### Qualité
 
-Le projet est couvert par une suite de tests pytest, exécutée à chaque modification par une CI GitHub Actions, avec un suivi de couverture sur Codecov ; les badges du README donnent les chiffres à jour. Le découpage de l'extracteur, à l'origine un seul fichier d'environ 1100 lignes, a été fait test d'abord : des tests de caractérisation écrits sur l'ancien code ont servi de filet de sécurité pendant tout le déménagement. Les choix d'architecture sont consignés dans des ADR, et un guide d'exploitation décrit les incidents connus et leur résolution.
+Le projet est couvert par une suite de tests pytest, exécutée à chaque modification par une CI GitHub Actions, avec un suivi de couverture sur Codecov ; les badges du README donnent les chiffres à jour. Le découpage de l'extracteur, à l'origine un seul fichier d'environ 1100 lignes, a été fait test d'abord : des tests de caractérisation écrits sur l'ancien code ont servi de filet de sécurité pendant tout le déménagement. Les choix d'architecture sont consignés dans des ADR, et un guide d'exploitation décrit les incidents connus et leur résolution. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 

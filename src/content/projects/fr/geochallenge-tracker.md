@@ -51,7 +51,7 @@ La correction s'appuie sur le pays plutôt que sur la distance. Le géocodage in
 
 ### Qualité
 
-Le backend est testé avec pytest, le frontend avec Vitest, et les deux suites tournent à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. La CI audite aussi les dépendances (pip-audit, npm audit). Un audit de sécurité complet, mené sur la grille OWASP Top 10 et ASVS, a donné lieu à des corrections ciblées : limitation du débit sur l'authentification, révocation des jetons de rafraîchissement, passage du hachage à Argon2id avec migration transparente des anciens comptes, plafond sur la taille décompressée des archives importées. Les décisions sont consignées dans des ADR.
+Le backend est testé avec pytest, le frontend avec Vitest, et les deux suites tournent à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. La CI audite aussi les dépendances (pip-audit, npm audit). Un audit de sécurité complet, mené sur la grille OWASP Top 10 et ASVS, a donné lieu à des corrections ciblées : limitation du débit sur l'authentification, révocation des jetons de rafraîchissement, passage du hachage à Argon2id avec migration transparente des anciens comptes, plafond sur la taille décompressée des archives importées. Les décisions sont consignées dans des ADR. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 

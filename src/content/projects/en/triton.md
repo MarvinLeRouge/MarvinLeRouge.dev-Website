@@ -52,7 +52,7 @@ The lesson is recorded in the ADR: a parameter derived from another engine const
 
 ### Quality
 
-The engine and the API are tested with pytest, the frontend with Vitest, and both suites run on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. Python code is checked by ruff and mypy, the frontend by ESLint, oxlint and the TypeScript compiler. The engine's randomness (detections, strategy switches) goes through an injectable generator, which makes every behavior reproducible in tests. Design decisions are recorded in ADRs, and the documentation is bilingual.
+The engine and the API are tested with pytest, the frontend with Vitest, and both suites run on every change in a GitHub Actions CI, with coverage tracked separately per part on Codecov; the README badges give the current figures. Python code is checked by ruff and mypy, the frontend by ESLint, oxlint and the TypeScript compiler. The engine's randomness (detections, strategy switches) goes through an injectable generator, which makes every behavior reproducible in tests. Design decisions are recorded in ADRs, and the documentation is bilingual. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 

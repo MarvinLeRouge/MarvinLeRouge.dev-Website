@@ -49,7 +49,7 @@ So the flaw was not in the gate, but in the assumption it protected: "each day i
 
 ### Quality
 
-The project is covered by a pytest suite, run on every change by a GitHub Actions CI, with coverage tracked on Codecov; the README badges give the current figures. The split of the parser, originally a single file of about 1100 lines, was done test first: characterization tests written against the old code served as a safety net throughout the move. The architecture choices are recorded in ADRs, and an operations guide describes the known incidents and how to resolve them.
+The project is covered by a pytest suite, run on every change by a GitHub Actions CI, with coverage tracked on Codecov; the README badges give the current figures. The split of the parser, originally a single file of about 1100 lines, was done test first: characterization tests written against the old code served as a safety net throughout the move. The architecture choices are recorded in ADRs, and an operations guide describes the known incidents and how to resolve them. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 

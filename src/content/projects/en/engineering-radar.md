@@ -51,7 +51,7 @@ I drew two mechanisms from it. First a pre-filter: a result in a test folder, on
 
 ### Quality
 
-The Python packages are tested with pytest and the dashboard with Vitest. The GitHub Actions CI runs each suite on every change and enforces a minimum coverage threshold for each package. Ruff, mypy, ESLint and Prettier run before each commit and in CI. Engineering-Radar audits itself, several times a week: its own findings feed its roadmap. Decisions are recorded in ADRs.
+The Python packages are tested with pytest and the dashboard with Vitest. The GitHub Actions CI runs each suite on every change and enforces a minimum coverage threshold for each package. Ruff, mypy, ESLint and Prettier run before each commit and in CI. Engineering-Radar audits itself, several times a week: its own findings feed its roadmap. Decisions are recorded in ADRs. The baseline shared by all my projects (hooks, CI, dependencies, environments) is described on the [Practices](/en/practices/) page.
 
 ### Timeline
 

@@ -43,6 +43,7 @@ automatically from Conventional Commits history.
 - Publish the Engineering-Radar sheet
 - Publish the HexaRot sheet
 - Add the cross-project practices page
+- Link the project sheets to the practices page
 
 ### Miscellaneous
 

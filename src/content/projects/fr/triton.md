@@ -52,7 +52,7 @@ La leçon est consignée dans l'ADR : un paramètre déduit d'une autre constant
 
 ### Qualité
 
-Le moteur et l'API sont testés avec pytest, le frontend avec Vitest, et les deux suites tournent à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. Le code Python est vérifié par ruff et mypy, le frontend par ESLint, oxlint et le compilateur TypeScript. Le hasard du moteur (détections, changements de stratégie) passe par un générateur injectable, ce qui rend chaque comportement reproductible en test. Les décisions de conception sont consignées dans des ADR, et la documentation est bilingue.
+Le moteur et l'API sont testés avec pytest, le frontend avec Vitest, et les deux suites tournent à chaque modification dans une CI GitHub Actions, avec un suivi de couverture séparé par partie sur Codecov ; les badges du README donnent les chiffres à jour. Le code Python est vérifié par ruff et mypy, le frontend par ESLint, oxlint et le compilateur TypeScript. Le hasard du moteur (détections, changements de stratégie) passe par un générateur injectable, ce qui rend chaque comportement reproductible en test. Les décisions de conception sont consignées dans des ADR, et la documentation est bilingue. Le socle commun à tous mes projets (hooks, CI, dépendances, environnements) est décrit sur la page [Pratiques](/pratiques/).
 
 ### Chronologie
 
