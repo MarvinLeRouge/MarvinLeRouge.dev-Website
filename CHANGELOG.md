@@ -46,6 +46,7 @@ automatically from Conventional Commits history.
 - Link the project sheets to the practices page
 - Add the engineering log
 - Publish the runtime alignment milestone
+- Add a detail page to each practice
 
 ### Miscellaneous
 

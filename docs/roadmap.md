@@ -57,6 +57,7 @@
 
 - [x] FEAT-025 - Add the cross-project practices page
 - [x] FEAT-026 - Link the project sheets to the practices page
+- [x] FEAT-031 - Add a detail page to each practice
 
 ## Section 8 - Maintenance
 

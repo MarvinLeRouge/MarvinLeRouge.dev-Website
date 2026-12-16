@@ -38,13 +38,6 @@ interface ProjectsStrings {
   readonly description: string;
 }
 
-/** One shared practice, with a public repository showing it. */
-interface Practice {
-  readonly title: string;
-  readonly text: string;
-  readonly example: { readonly repo: string; readonly url: string };
-}
-
 /** Texts of the cross-project practices page, and of the links leading to it. */
 interface PracticesStrings {
   /** Label of the link in the banner of the inner pages. */
@@ -52,9 +45,12 @@ interface PracticesStrings {
   readonly title: string;
   readonly intro: string;
   readonly description: string;
-  /** Label before the example repository of a practice. */
+  /** Label before the example repository of a practice card. */
   readonly exampleLabel: string;
-  readonly items: readonly Practice[];
+  /** Heading of the example repositories on a practice page. */
+  readonly examplesLabel: string;
+  /** Link from a practice page back to the practices page. */
+  readonly back: string;
 }
 
 /** Texts of the Engineering Log pages, and of the links leading to them. */
@@ -186,50 +182,8 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
       description:
         'Pratiques de Jean Ceugniet, développeur backend / Data Engineer : le socle commun à tous les projets.',
       exampleLabel: 'Exemple :',
-      items: [
-        {
-          title: 'Hook pre-commit',
-          text: 'Lint, formatage, vérification des types et détection de secrets avant chaque commit.',
-          example: {
-            repo: 'GeoChallenge-Tracker',
-            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
-          },
-        },
-        {
-          title: 'CI bloquante',
-          text: 'Tests et seuil de couverture par partie (backend, frontend), bloquants sur chaque pull request.',
-          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
-        },
-        {
-          title: 'Dépendances',
-          text: 'Dependabot sur chaque dépôt, actions GitHub épinglées par empreinte, mises à jour groupées.',
-          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
-        },
-        {
-          title: 'Parité des environnements',
-          text: 'Docker Compose et reverse proxy Traefik en local comme en production.',
-          example: {
-            repo: 'MarvinLeRouge.dev-Website',
-            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
-          },
-        },
-        {
-          title: 'Workflow Git',
-          text: 'Branche principale protégée, une tâche par branche et par pull request, Conventional Commits, changelog généré.',
-          example: {
-            repo: 'MarvinLeRouge.dev-Website',
-            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
-          },
-        },
-        {
-          title: 'Observabilité',
-          text: 'Suivi des erreurs et logs structurés sur les applications déployées.',
-          example: {
-            repo: 'GeoChallenge-Tracker',
-            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
-          },
-        },
-      ],
+      examplesLabel: 'Dans les dépôts',
+      back: 'Toutes les pratiques',
     },
     log: {
       link: 'Journal',
@@ -324,50 +278,8 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
       description:
         'Practices by Jean Ceugniet, Backend Developer / Data Engineer: the baseline shared by every project.',
       exampleLabel: 'Example:',
-      items: [
-        {
-          title: 'Pre-commit hook',
-          text: 'Lint, formatting, type checking and secret detection before every commit.',
-          example: {
-            repo: 'GeoChallenge-Tracker',
-            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
-          },
-        },
-        {
-          title: 'Blocking CI',
-          text: 'Tests and a coverage threshold per part (backend, frontend), blocking on every pull request.',
-          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
-        },
-        {
-          title: 'Dependencies',
-          text: 'Dependabot on every repository, GitHub Actions pinned by hash, grouped updates.',
-          example: { repo: 'HiveMind', url: 'https://github.com/MarvinLeRouge/HiveMind' },
-        },
-        {
-          title: 'Environment parity',
-          text: 'Docker Compose and a Traefik reverse proxy, locally as in production.',
-          example: {
-            repo: 'MarvinLeRouge.dev-Website',
-            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
-          },
-        },
-        {
-          title: 'Git workflow',
-          text: 'Protected main branch, one task per branch and per pull request, Conventional Commits, generated changelog.',
-          example: {
-            repo: 'MarvinLeRouge.dev-Website',
-            url: 'https://github.com/MarvinLeRouge/MarvinLeRouge.dev-Website',
-          },
-        },
-        {
-          title: 'Observability',
-          text: 'Error tracking and structured logs on the deployed applications.',
-          example: {
-            repo: 'GeoChallenge-Tracker',
-            url: 'https://github.com/MarvinLeRouge/GeoChallenge-Tracker',
-          },
-        },
-      ],
+      examplesLabel: 'In the repositories',
+      back: 'All practices',
     },
     log: {
       link: 'Log',

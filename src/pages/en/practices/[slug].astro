@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import PracticePage from '../../../components/PracticePage.astro';
+import { practiceRoutes } from '../../../content/practices';
+
+export async function getStaticPaths() {
+  return practiceRoutes(await getCollection('practices'), 'en');
+}
+
+const { practice, translations } = Astro.props;
+---
+
+<PracticePage practice={practice} locale="en" translations={translations} />

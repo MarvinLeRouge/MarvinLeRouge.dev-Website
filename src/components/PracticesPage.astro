@@ -1,4 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
+import { practicePath, repoUrl, sortedPractices } from '../content/practices';
+import { sheetSlug } from '../content/projects';
 import { SITE_NAME } from '../i18n/identity';
 import { PRACTICES_PATHS, type Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
@@ -11,6 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI[locale].practices;
+const practices = sortedPractices(await getCollection('practices'), locale);
 ---
 
 <BaseLayout
@@ -28,12 +32,14 @@ const t = UI[locale].practices;
     <h1>{t.title}</h1>
     <p class="intro">{t.intro}</p>
     <ul class="project-list">
-      {t.items.map((practice) => (
+      {practices.map(({ id, data }) => (
         <li class="practice-card">
-          <h2>{practice.title}</h2>
-          <p>{practice.text}</p>
+          <h2>
+            <a href={practicePath(locale, sheetSlug(id))}>{data.title}</a>
+          </h2>
+          <p>{data.summary}</p>
           <p class="example">
-            {t.exampleLabel} <a href={practice.example.url}>{practice.example.repo}</a>
+            {t.exampleLabel} <a href={repoUrl(data.examples[0])}>{data.examples[0]}</a>
           </p>
         </li>
       ))}

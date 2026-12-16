@@ -82,7 +82,7 @@ PLAYWRIGHT_BASE_URL=http://website-prod.marvinlerouge.local npm run test:e2e   #
 src/
   assets/      self-hosted fonts and avatar, font licenses
   components/  reusable page sections
-  content/     project sheets and Engineering Log posts (Markdown, FR and EN) and their schemas,
+  content/     project sheets, practice pages and Engineering Log posts (Markdown, FR and EN) and their schemas,
                see docs/project-sheets.md and docs/engineering-log.md
   i18n/        locales, identity links and every user-facing string (FR, EN)
   layouts/     page layouts (document head, shared structure)
