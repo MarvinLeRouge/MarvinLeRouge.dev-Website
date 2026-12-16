@@ -61,3 +61,7 @@
 ## Section 8 - Maintenance
 
 - [x] CHORE-004 - Corriger les vulnérabilités npm audit critiques et hautes
+
+## Section 9 - Journal d'ingénierie
+
+- [x] FEAT-027 - Ajouter le journal d'ingénierie : collection, chronologie, pages de publication, publications liées sur les fiches

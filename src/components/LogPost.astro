@@ -1,0 +1,68 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { repoName } from '../content/log';
+import { sheetPath, sheetSlug, visibleSheets } from '../content/projects';
+import { SITE_NAME } from '../i18n/identity';
+import type { Locale } from '../i18n/locales';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostMeta from './PostMeta.astro';
+import SiteBanner from './SiteBanner.astro';
+
+interface Props {
+  post: CollectionEntry<'log'>;
+  locale: Locale;
+  /** Path of the post in each locale, when it is translated. */
+  translations?: Readonly<Record<Locale, string>>;
+}
+
+const { post, locale, translations } = Astro.props;
+const { data } = post;
+const t = UI[locale].log;
+const { Content } = await render(post);
+// A project links to its sheet when one is visible in this locale, and is plain text otherwise.
+const sheets = visibleSheets(await getCollection('projects'), locale, import.meta.env.DEV);
+const projects = data.projects.map((name) => {
+  const sheet = sheets.find((entry) => repoName(entry.data.repo) === name);
+  return { name, href: sheet && sheetPath(locale, sheetSlug(sheet.id)) };
+});
+---
+
+<BaseLayout
+  title={`${data.title} | ${SITE_NAME}`}
+  locale={locale}
+  translations={translations}
+  meta={{
+    description: data.summary,
+    image: `/og/home-${locale}.png`,
+    imageAlt: UI[locale].homeMeta.imageAlt,
+  }}
+>
+  <SiteBanner locale={locale} paths={translations} />
+  <main class="project-sheet log-post">
+    <header>
+      {data.draft && <p class="draft-notice">{UI[locale].sheet.draftNotice}</p>}
+      <PostMeta post={post} locale={locale} />
+      <h1>{data.title}</h1>
+      <p class="tagline">{data.summary}</p>
+      <!-- A div: a list cannot sit inside a paragraph. -->
+      <div class="last-action">
+        <span class="label">{t.projects}</span>
+        <ul class="post-projects">
+          {projects.map(({ name, href }) => (
+            <li>{href ? <a href={href}>{name}</a> : name}</li>
+          ))}
+        </ul>
+      </div>
+    </header>
+    <Content />
+    <h2>{t.sources}</h2>
+    <ul>
+      {data.sources.map((url) => (
+        <li>
+          <a href={url}>{url.replace(/^https:\/\//, '')}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>

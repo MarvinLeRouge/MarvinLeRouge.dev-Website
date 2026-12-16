@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/locales';
+import { UI } from '../i18n/ui';
+
+interface Props {
+  post: CollectionEntry<'log'>;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const { date, category } = post.data;
+// Dates are parsed at midnight UTC: formatting them in UTC keeps the written day.
+const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+
+<p class="post-meta">
+  <time datetime={date.toISOString().slice(0, 10)}>{day}</time> ·{' '}
+  {UI[locale].log.categories[category]}
+</p>

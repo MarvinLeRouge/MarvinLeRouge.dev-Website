@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import { logIndexPath, logIndexRoutes } from '../content/log';
 import { indexPath } from '../content/projects';
 import { SITE_NAME } from '../i18n/identity';
 import { homePath, PRACTICES_PATHS, type Locale } from '../i18n/locales';
@@ -13,12 +15,16 @@ interface Props {
   onIndex?: boolean;
   /** True on the practices page itself. */
   onPractices?: boolean;
+  /** True on the log index itself. */
+  onLog?: boolean;
 }
 
-const { locale, paths, onIndex = false, onPractices = false } = Astro.props;
+const { locale, paths, onIndex = false, onPractices = false, onLog = false } = Astro.props;
+// Linked only once the log index exists, that is once a post is visible.
+const logShown = logIndexRoutes(await getCollection('log'), locale, import.meta.env.DEV).length > 0;
 ---
 
-<!-- Banner of the inner pages: homepage, projects index, practices page, language switch. -->
+<!-- Banner of the inner pages: homepage, projects index, practices page, log, language switch. -->
 <header class="sheet-banner">
   <nav class="site-nav" aria-label={UI[locale].projects.navLabel}>
     <a class="site-link" href={homePath(locale)}>
@@ -30,6 +36,11 @@ const { locale, paths, onIndex = false, onPractices = false } = Astro.props;
     <a href={PRACTICES_PATHS[locale]} aria-current={onPractices ? 'page' : undefined}>
       {UI[locale].practices.link}
     </a>
+    {logShown && (
+      <a href={logIndexPath(locale)} aria-current={onLog ? 'page' : undefined}>
+        {UI[locale].log.link}
+      </a>
+    )}
   </nav>
   <LanguageSwitcher locale={locale} paths={paths} />
 </header>
