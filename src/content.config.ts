@@ -1,6 +1,7 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { logSchema } from './content/log-schema';
+import { practiceSchema } from './content/practice-schema';
 import { projectSchema } from './content/project-schema';
 
 /** Published sheet and post used by the e2e tests, built only by `npm run build:e2e`. */
@@ -20,4 +21,10 @@ const log = defineCollection({
   schema: logSchema,
 });
 
-export const collections = { projects, log };
+/** Practice pages, one Markdown file per locale: `src/content/practices/<locale>/<slug>.md`. */
+const practices = defineCollection({
+  loader: glob({ pattern: '{fr,en}/*.md', base: './src/content/practices' }),
+  schema: practiceSchema,
+});
+
+export const collections = { projects, log, practices };

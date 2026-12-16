@@ -57,6 +57,7 @@
 
 - [x] FEAT-025 - Ajouter la page des pratiques transverses
 - [x] FEAT-026 - Relier les fiches projet à la page des pratiques
+- [x] FEAT-031 - Ajouter une page de détail à chaque pratique
 
 ## Section 8 - Maintenance
 

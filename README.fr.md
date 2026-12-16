@@ -82,7 +82,7 @@ PLAYWRIGHT_BASE_URL=http://website-prod.marvinlerouge.local npm run test:e2e   #
 src/
   assets/      polices et avatar auto-hébergés, licences des polices
   components/  sections de page réutilisables
-  content/     fiches projet et publications du journal (Markdown, FR et EN) et leurs schémas,
+  content/     fiches projet, pages de pratiques et publications du journal (Markdown, FR et EN) et leurs schémas,
                voir docs/project-sheets.fr.md et docs/engineering-log.fr.md
   i18n/        langues, liens d'identité et tous les textes affichés (FR, EN)
   layouts/     gabarits de page (en-tête du document, structure commune)

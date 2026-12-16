@@ -1,0 +1,70 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { postPath, visiblePosts } from '../content/log';
+import { repoUrl } from '../content/practices';
+import { sheetSlug } from '../content/projects';
+import { SITE_NAME } from '../i18n/identity';
+import { PRACTICES_PATHS, type Locale } from '../i18n/locales';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteBanner from './SiteBanner.astro';
+
+interface Props {
+  practice: CollectionEntry<'practices'>;
+  locale: Locale;
+  /** Path of the practice in each locale. */
+  translations: Readonly<Record<Locale, string>>;
+}
+
+const { practice, locale, translations } = Astro.props;
+const { data } = practice;
+const t = UI[locale].practices;
+const { Content } = await render(practice);
+// Posts named by the practice, when visible in this locale, newest first.
+const posts = visiblePosts(await getCollection('log'), locale, import.meta.env.DEV).filter((post) =>
+  data.posts.includes(sheetSlug(post.id)),
+);
+---
+
+<BaseLayout
+  title={`${data.title} | ${SITE_NAME}`}
+  locale={locale}
+  translations={translations}
+  meta={{
+    description: data.summary,
+    image: `/og/home-${locale}.png`,
+    imageAlt: UI[locale].homeMeta.imageAlt,
+  }}
+>
+  <SiteBanner locale={locale} paths={translations} />
+  <main class="project-sheet practice-page">
+    <header>
+      <p class="back">
+        <a href={PRACTICES_PATHS[locale]}>{t.back}</a>
+      </p>
+      <h1>{data.title}</h1>
+      <p class="tagline">{data.summary}</p>
+    </header>
+    <Content />
+    <h2>{t.examplesLabel}</h2>
+    <ul>
+      {data.examples.map((repo) => (
+        <li>
+          <a href={repoUrl(repo)}>{repo}</a>
+        </li>
+      ))}
+    </ul>
+    {posts.length > 0 && (
+      <>
+        <h2>{UI[locale].log.related}</h2>
+        <ul class="related-posts">
+          {posts.map((post) => (
+            <li>
+              <a href={postPath(locale, sheetSlug(post.id))}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </main>
+</BaseLayout>

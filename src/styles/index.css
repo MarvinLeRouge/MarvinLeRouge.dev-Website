@@ -772,3 +772,21 @@ html[data-sheet-view] .view-title {
 .post-projects li + li::before {
   content: ', ';
 }
+
+/* Practice pages: the card title leads to the page, which links back to the practices page. */
+.practice-card h2 a,
+.practice-page .back a {
+  color: #ffc800;
+}
+
+.practice-card h2 a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.practice-page .back {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
