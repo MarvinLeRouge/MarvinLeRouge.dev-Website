@@ -1,4 +1,5 @@
 import type { SpelledOutWords } from '../scripts/email-reveal';
+import type { LogCategory } from '../content/log-schema';
 import type { Locale } from './locales';
 
 /** Text with inline emphasis, rendered by the RichText component. */
@@ -56,6 +57,21 @@ interface PracticesStrings {
   readonly items: readonly Practice[];
 }
 
+/** Texts of the Engineering Log pages, and of the links leading to them. */
+interface LogStrings {
+  /** Label of the link in the banner of the inner pages. */
+  readonly link: string;
+  readonly title: string;
+  readonly intro: string;
+  readonly description: string;
+  readonly categories: Readonly<Record<LogCategory, string>>;
+  /** Label before the projects of a post, punctuation included. */
+  readonly projects: string;
+  readonly sources: string;
+  /** Heading of the posts listed at the end of a project sheet. */
+  readonly related: string;
+}
+
 /** Labels of the project sheet pages. */
 interface SheetStrings {
   /** Accessible name of the view tabs. */
@@ -96,6 +112,7 @@ interface UiStrings {
   readonly home: HomeStrings;
   readonly projects: ProjectsStrings;
   readonly practices: PracticesStrings;
+  readonly log: LogStrings;
   readonly sheet: SheetStrings;
 }
 
@@ -213,6 +230,17 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
           },
         },
       ],
+    },
+    log: {
+      link: 'Journal',
+      title: "Journal d'ingénierie",
+      intro: 'Réalisations, jalons et enseignements tirés de mes projets, datés et sourcés.',
+      description:
+        "Journal d'ingénierie de Jean Ceugniet, développeur backend / Data Engineer : réalisations, jalons et enseignements tirés des projets.",
+      categories: { activity: 'Réalisation', milestone: 'Jalon', insight: 'Enseignement' },
+      projects: 'Projets :',
+      sources: 'Sources',
+      related: 'Publications liées',
     },
     sheet: {
       viewSwitcherLabel: 'Vue de la fiche',
@@ -340,6 +368,17 @@ export const UI: Readonly<Record<Locale, UiStrings>> = {
           },
         },
       ],
+    },
+    log: {
+      link: 'Log',
+      title: 'Engineering Log',
+      intro: 'Achievements, milestones and lessons from my projects, dated and sourced.',
+      description:
+        'Engineering Log of Jean Ceugniet, Backend Developer / Data Engineer: achievements, milestones and lessons from the projects.',
+      categories: { activity: 'Activity', milestone: 'Milestone', insight: 'Insight' },
+      projects: 'Projects:',
+      sources: 'Sources',
+      related: 'Related posts',
     },
     sheet: {
       viewSwitcherLabel: 'Sheet view',

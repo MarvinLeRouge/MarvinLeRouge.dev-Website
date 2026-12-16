@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { logIndexPath, postPath, visiblePosts } from '../content/log';
+import { sheetSlug } from '../content/projects';
+import { SITE_NAME } from '../i18n/identity';
+import { LOCALES, type Locale } from '../i18n/locales';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostMeta from './PostMeta.astro';
+import SiteBanner from './SiteBanner.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const posts = visiblePosts(await getCollection('log'), locale, import.meta.env.DEV);
+const paths = Object.fromEntries(LOCALES.map((other) => [other, logIndexPath(other)])) as Record<
+  Locale,
+  string
+>;
+const t = UI[locale].log;
+---
+
+<BaseLayout
+  title={`${t.title} | ${SITE_NAME}`}
+  locale={locale}
+  translations={paths}
+  meta={{
+    description: t.description,
+    image: `/og/home-${locale}.png`,
+    imageAlt: UI[locale].homeMeta.imageAlt,
+  }}
+>
+  <SiteBanner locale={locale} paths={paths} onLog />
+  <main class="projects-index">
+    <h1>{t.title}</h1>
+    <p class="intro">{t.intro}</p>
+    <ul class="project-list log-list">
+      {posts.map((post) => (
+        <li class="project-card">
+          <h2>
+            <a href={postPath(locale, sheetSlug(post.id))}>{post.data.title}</a>
+          </h2>
+          <PostMeta post={post} locale={locale} />
+          {post.data.draft && <p class="draft-notice">{UI[locale].sheet.draftNotice}</p>}
+          <p>{post.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>

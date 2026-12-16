@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import LogPost from '../../components/LogPost.astro';
+import { postRoutes } from '../../content/log';
+
+export async function getStaticPaths() {
+  // Drafts are only built by the development server, for review.
+  return postRoutes(await getCollection('log'), 'fr', import.meta.env.DEV);
+}
+
+const { post, translations } = Astro.props;
+---
+
+<LogPost post={post} locale="fr" translations={translations} />

@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import LogIndex from '../../../components/LogIndex.astro';
+import { logIndexRoutes } from '../../../content/log';
+
+// Rest route so the index can be skipped: it is only built once a post is visible.
+export async function getStaticPaths() {
+  return logIndexRoutes(await getCollection('log'), 'en', import.meta.env.DEV);
+}
+---
+
+<LogIndex locale="en" />

@@ -742,3 +742,33 @@ html[data-sheet-view] .view-title {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
+
+/* Engineering Log: one post per row in the index, the sheet layout for a post. */
+.log-list {
+  grid-template-columns: 1fr;
+}
+
+.post-meta {
+  color: #999;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-sheet .post-projects {
+  display: inline;
+  padding: 0;
+  list-style: none;
+}
+
+.log-post header {
+  margin-bottom: 1.5rem;
+}
+
+.post-projects li {
+  display: inline;
+}
+
+.post-projects li + li::before {
+  content: ', ';
+}

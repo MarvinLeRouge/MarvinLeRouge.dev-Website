@@ -44,6 +44,7 @@ automatically from Conventional Commits history.
 - Publish the HexaRot sheet
 - Add the cross-project practices page
 - Link the project sheets to the practices page
+- Add the engineering log
 
 ### Miscellaneous
 

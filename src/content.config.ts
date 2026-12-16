@@ -1,18 +1,23 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
+import { logSchema } from './content/log-schema';
 import { projectSchema } from './content/project-schema';
 
-/** Published sheet used by the e2e tests, built only by `npm run build:e2e`. */
+/** Published sheet and post used by the e2e tests, built only by `npm run build:e2e`. */
 const E2E_FIXTURE = '{fr,en}/e2e-fixture.md';
+const PATTERN =
+  process.env.E2E_FIXTURES === '1' ? '{fr,en}/*.md' : ['{fr,en}/*.md', `!${E2E_FIXTURE}`];
 
 /** Project sheets, one Markdown file per locale: `src/content/projects/<locale>/<slug>.md`. */
 const projects = defineCollection({
-  loader: glob({
-    pattern:
-      process.env.E2E_FIXTURES === '1' ? '{fr,en}/*.md' : ['{fr,en}/*.md', `!${E2E_FIXTURE}`],
-    base: './src/content/projects',
-  }),
+  loader: glob({ pattern: PATTERN, base: './src/content/projects' }),
   schema: ({ image }) => projectSchema(image()),
 });
 
-export const collections = { projects };
+/** Engineering Log posts, one Markdown file per locale: `src/content/log/<locale>/<slug>.md`. */
+const log = defineCollection({
+  loader: glob({ pattern: PATTERN, base: './src/content/log' }),
+  schema: logSchema,
+});
+
+export const collections = { projects, log };

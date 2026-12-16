@@ -1,6 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { postPath, postsAbout, repoName } from '../content/log';
+import { sheetSlug } from '../content/projects';
 import type { Locale } from '../i18n/locales';
 import { UI } from '../i18n/ui';
 import { LIGHTBOX_ATTRIBUTE } from '../scripts/lightbox';
@@ -28,6 +30,12 @@ const screenshotImage = {
   fallbackFormat: data.screenshot.src.format,
 };
 const viewTitles = { recruiter: t.recruiterView, 'lead-dev': t.leadDevView };
+const posts = postsAbout(
+  await getCollection('log'),
+  locale,
+  repoName(data.repo),
+  import.meta.env.DEV,
+);
 ---
 
 <SiteBanner locale={locale} paths={translations} />
@@ -127,6 +135,18 @@ const viewTitles = { recruiter: t.recruiterView, 'lead-dev': t.leadDevView };
           {data.adrs.map((adr) => (
             <li>
               <a href={adr.url}>{adr.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {posts.length > 0 && (
+      <>
+        <h3>{UI[locale].log.related}</h3>
+        <ul class="related-posts">
+          {posts.map((post) => (
+            <li>
+              <a href={postPath(locale, sheetSlug(post.id))}>{post.data.title}</a>
             </li>
           ))}
         </ul>

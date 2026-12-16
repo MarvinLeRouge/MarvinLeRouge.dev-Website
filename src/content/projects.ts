@@ -45,7 +45,7 @@ export function visibleSheets<Entry extends SheetEntry>(
 }
 
 /** The same sheet in another locale, if it exists among `entries`. */
-export function translationOf<Entry extends SheetEntry>(
+export function translationOf<Entry extends { readonly id: string }>(
   entries: readonly Entry[],
   entry: Entry,
   locale: Locale,
@@ -113,16 +113,18 @@ export function indexRoutes(
 }
 
 /**
- * Fails the build when a published sheet lacks its published translation: every language of the
- * site shows the same projects, so a sheet is published in all of them at once.
+ * Fails the build when a published sheet or post lacks its published translation: every language
+ * of the site shows the same content, so an entry is published in all of them at once.
  */
-export function assertTranslated(entries: readonly SheetEntry[]): void {
+export function assertTranslated(
+  entries: readonly { readonly id: string; readonly data: { readonly draft: boolean } }[],
+): void {
   const published = new Set(entries.filter((entry) => !entry.data.draft).map((entry) => entry.id));
   for (const id of published) {
     for (const locale of LOCALES) {
       const translation = `${locale}/${sheetSlug(id)}`;
       if (!published.has(translation)) {
-        throw new Error(`Published sheet "${id}" needs its published translation "${translation}"`);
+        throw new Error(`Published entry "${id}" needs its published translation "${translation}"`);
       }
     }
   }
