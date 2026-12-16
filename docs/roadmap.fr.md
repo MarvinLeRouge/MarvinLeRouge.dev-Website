@@ -65,3 +65,6 @@
 ## Section 9 - Journal d'ingénierie
 
 - [x] FEAT-027 - Ajouter le journal d'ingénierie : collection, chronologie, pages de publication, publications liées sur les fiches
+- [x] FEAT-028 - Publier le jalon d'alignement des runtimes
+- [ ] FEAT-029 - Publier l'enseignement sur le périmètre de mesure
+- [ ] FEAT-030 - Publier l'enseignement sur la couverture par fichier

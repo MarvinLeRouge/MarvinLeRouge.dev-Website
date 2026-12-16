@@ -65,3 +65,6 @@
 ## Section 9 - Engineering Log
 
 - [x] FEAT-027 - Add the Engineering Log: collection, chronology, post pages, related posts on the sheets
+- [x] FEAT-028 - Publish the runtime alignment milestone
+- [ ] FEAT-029 - Publish the measurement scope insight
+- [ ] FEAT-030 - Publish the per-file coverage insight
