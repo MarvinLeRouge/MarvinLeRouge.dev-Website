@@ -47,6 +47,7 @@ automatically from Conventional Commits history.
 - Add the engineering log
 - Publish the runtime alignment milestone
 - Add a detail page to each practice
+- Publish the measurement scope insight
 
 ### Miscellaneous
 
