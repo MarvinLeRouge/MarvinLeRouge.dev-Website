@@ -19,6 +19,10 @@ automatically from Conventional Commits history.
 - Add ci with tests, accessibility and link checks
 - Add build and deploy workflow with operations runbook
 
+### Documentation
+
+- Add the Engineering Log publication schedule
+
 ### Features
 
 - Add french and english homepages with remembered language choice
