@@ -1,7 +1,7 @@
 ---
 title: High overall coverage can hide untested files
 summary: A file by file coverage review across all my repositories found 70 files below 80%, in parts whose overall coverage was often above 95%.
-date: 2026-11-17
+date: 2026-12-22
 category: insight
 projects:
   - Engineering-Radar

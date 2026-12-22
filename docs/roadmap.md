@@ -69,3 +69,4 @@
 - [x] FEAT-028 - Publish the runtime alignment milestone
 - [x] FEAT-029 - Publish the measurement scope insight
 - [x] FEAT-030 - Publish the per-file coverage insight
+- [x] CHORE-005 - Date the log posts by their publication day

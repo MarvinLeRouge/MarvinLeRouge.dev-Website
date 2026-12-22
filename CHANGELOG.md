@@ -59,6 +59,7 @@ automatically from Conventional Commits history.
 - Containerize the site with nginx and self-hosted fonts
 - Ignore codegraph folder
 - Fix the critical and high npm audit findings
+- Date the posts by their publication day
 
 ### Testing
 

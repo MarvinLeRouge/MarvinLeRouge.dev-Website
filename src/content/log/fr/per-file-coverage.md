@@ -1,7 +1,7 @@
 ---
 title: Une couverture globale élevée peut cacher des fichiers non testés
 summary: Une revue de couverture fichier par fichier sur tous mes dépôts a trouvé 70 fichiers sous 80 %, dans des parties dont la couverture globale dépassait souvent 95 %.
-date: 2026-11-17
+date: 2026-12-22
 category: insight
 projects:
   - Engineering-Radar

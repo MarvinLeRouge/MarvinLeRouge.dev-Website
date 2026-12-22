@@ -1,7 +1,7 @@
 ---
 title: Un indicateur ne vaut que par son périmètre de mesure
 summary: Le critère de typage d'Engineering-Radar comptait 2 156 constats sur lui-même. Après avoir exclu les tests et les migrations de ce critère, il en restait 121, sans qu'une seule ligne de code applicatif ait changé.
-date: 2026-11-04
+date: 2026-12-16
 category: insight
 projects: [Engineering-Radar]
 topics: [Qualité logicielle, Analyse statique, Mesure]
@@ -13,7 +13,7 @@ draft: false
 
 ## Constat
 
-Engineering-Radar note la qualité de mes dépôts à partir de la sortie d'outils d'analyse reconnus. Sur son propre dépôt, le critère de vérification des types affichait 2 156 constats et une note de 5,0 sur 10. Le chiffre semblait alarmant, mais il mesurait autre chose que ce qu'il annonçait : l'essentiel des constats venait des tests et des migrations de base de données, jugés comme du code applicatif. L'audit produisait même un faux positif sur lui-même, mypy confondant le dossier `alembic/` du projet avec le paquet `alembic`.
+Engineering-Radar note la qualité de mes dépôts à partir de la sortie d'outils d'analyse reconnus. Début novembre 2026, sur son propre dépôt, le critère de vérification des types affichait 2 156 constats et une note de 5,0 sur 10. Le chiffre semblait alarmant, mais il mesurait autre chose que ce qu'il annonçait : l'essentiel des constats venait des tests et des migrations de base de données, jugés comme du code applicatif. L'audit produisait même un faux positif sur lui-même, mypy confondant le dossier `alembic/` du projet avec le paquet `alembic`.
 
 ## Approche
 

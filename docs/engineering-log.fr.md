@@ -23,7 +23,7 @@ Le **frontmatter** porte les métadonnées, validées au build. Le **corps Markd
 | Champ                    | Contenu                                                                                                                                                    |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`, `summary`       | Titre, et ce qui a été fait ou appris en une ou deux phrases                                                                                               |
-| `date`                   | Date de la publication, `AAAA-MM-JJ`                                                                                                                       |
+| `date`                   | Date de publication, `AAAA-MM-JJ`                                                                                                                          |
 | `category`               | `activity` (une réalisation), `milestone` (une étape d'un projet) ou `insight` (un enseignement)                                                           |
 | `projects`               | Noms des dépôts GitHub, au moins un : la publication renvoie vers la fiche de chaque projet qui en a une, et la fiche la liste dans ses publications liées |
 | `topics`, `technologies` | Champs de filtrage, facultatifs, pas encore affichés                                                                                                       |
@@ -45,5 +45,5 @@ Vérifiées par les tests unitaires : pas de tiret cadratin, guillemets droits u
 Vérifiées en relecture :
 
 - chaque fait vient des sources listées, rien n'est inventé ;
-- une publication est un document daté : les chiffres exacts sont permis, ils valent à sa date et ne sont jamais rafraîchis ensuite ;
+- une publication est un document daté : `date` est le jour de sa publication, le texte indique quand les faits ont eu lieu ; les chiffres exacts sont permis, ils valent à la date des faits et ne sont jamais rafraîchis ensuite ;
 - aucune information confidentielle ni détail d'infrastructure exploitable (serveur, clés, chemins).
