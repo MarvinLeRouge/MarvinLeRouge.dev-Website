@@ -69,3 +69,4 @@
 - [x] FEAT-028 - Publier le jalon d'alignement des runtimes
 - [x] FEAT-029 - Publier l'enseignement sur le périmètre de mesure
 - [x] FEAT-030 - Publier l'enseignement sur la couverture par fichier
+- [x] CHORE-005 - Dater les publications du journal à leur jour de publication

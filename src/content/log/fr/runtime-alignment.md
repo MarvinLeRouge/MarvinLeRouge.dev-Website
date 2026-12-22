@@ -1,7 +1,7 @@
 ---
 title: Aligner les runtimes de tous mes projets
 summary: En dix jours, tous les dépôts Python sont passés à Python 3.14 avec uv, puis sept dépôts Node à Node 26 LTS, avec un plan unique et une branche par dépôt.
-date: 2026-11-20
+date: 2026-12-16
 category: milestone
 projects:
   - Engineering-Radar

@@ -1,7 +1,7 @@
 ---
 title: Aligning the runtimes of all my projects
 summary: In ten days, every Python repository moved to Python 3.14 with uv, then seven Node repositories moved to Node 26 LTS, from a single plan and with one branch per repository.
-date: 2026-11-20
+date: 2026-12-16
 category: milestone
 projects:
   - Engineering-Radar

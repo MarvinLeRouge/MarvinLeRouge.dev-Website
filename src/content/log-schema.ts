@@ -9,7 +9,7 @@ const text = z.string().trim().min(1);
 
 /**
  * Frontmatter of an Engineering Log post; the body is the Markdown text.
- * A post is dated: its figures hold at that date and are never refreshed afterwards.
+ * `date` is the publication date. Figures hold at the date of the facts, which the body states, and are never refreshed afterwards.
  */
 export const logSchema = z.object({
   title: text,

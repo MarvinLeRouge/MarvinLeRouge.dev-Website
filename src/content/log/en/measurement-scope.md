@@ -1,7 +1,7 @@
 ---
 title: A metric is only as good as its measurement scope
 summary: The type-checking criterion of Engineering-Radar reported 2,156 findings on its own repository. Once tests and migrations were excluded from that criterion, 121 remained, without a single line of application code changing.
-date: 2026-11-04
+date: 2026-12-16
 category: insight
 projects: [Engineering-Radar]
 topics: [Software quality, Static analysis, Measurement]
@@ -13,7 +13,7 @@ draft: false
 
 ## Observation
 
-Engineering-Radar scores the quality of my repositories from the output of recognized analysis tools. On its own repository, the type-checking criterion showed 2,156 findings and a score of 5.0 out of 10. The figure looked alarming, but it measured something else than it claimed: most findings came from tests and database migrations, judged as application code. The audit even raised a false positive on itself, mypy mistaking the project's `alembic/` folder for the `alembic` package.
+Engineering-Radar scores the quality of my repositories from the output of recognized analysis tools. In early November 2026, on its own repository, the type-checking criterion showed 2,156 findings and a score of 5.0 out of 10. The figure looked alarming, but it measured something else than it claimed: most findings came from tests and database migrations, judged as application code. The audit even raised a false positive on itself, mypy mistaking the project's `alembic/` folder for the `alembic` package.
 
 ## Approach
 

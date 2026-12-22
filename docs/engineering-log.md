@@ -23,7 +23,7 @@ The **frontmatter** holds the metadata, validated at build time. The **Markdown 
 | Field                    | Content                                                                                                                                             |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`, `summary`       | Title, and what was done or learned in one or two sentences                                                                                         |
-| `date`                   | Date of the post, `YYYY-MM-DD`                                                                                                                      |
+| `date`                   | Publication date, `YYYY-MM-DD`                                                                                                                      |
 | `category`               | `activity` (an achievement), `milestone` (a step of a project) or `insight` (a lesson)                                                              |
 | `projects`               | GitHub repository names, at least one: a post links to the sheet of each project that has one, and the sheet lists the post among its related posts |
 | `topics`, `technologies` | Filtering fields, optional, not shown yet                                                                                                           |
@@ -45,5 +45,5 @@ Checked by the unit tests: no em dash, straight quotes only, body headings start
 Checked at review:
 
 - every fact comes from the sources listed, nothing is invented;
-- a post is a dated document: exact figures are allowed, they hold at its date and are never refreshed afterwards;
+- a post is a dated document: `date` is the day it is published, the body states when the facts happened; exact figures are allowed, they hold at the date of the facts and are never refreshed afterwards;
 - no confidential information and no exploitable infrastructure detail (server, keys, paths).
