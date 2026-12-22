@@ -49,6 +49,7 @@ automatically from Conventional Commits history.
 - Add a detail page to each practice
 - Publish the measurement scope insight
 - Publish the per-file coverage insight
+- Expand the per-file coverage insight
 
 ### Miscellaneous
 
