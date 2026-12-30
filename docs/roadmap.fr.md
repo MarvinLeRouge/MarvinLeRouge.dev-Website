@@ -77,3 +77,5 @@
 - [ ] FEAT-035 - Publier l'enseignement sur les CVE corrigeables
 - [ ] FEAT-036 - Publier l'enseignement sur le suivi des erreurs respectueux de la vie privée
 - [ ] FEAT-037 - Publier le jalon sur la calibration de l'audit
+- [ ] FEAT-038 - Publier l'enseignement sur la note graduée par gravité
+- [x] DOCS-002 - Planifier la publication sur la note graduée par gravité

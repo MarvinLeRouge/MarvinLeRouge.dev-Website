@@ -22,6 +22,7 @@ automatically from Conventional Commits history.
 ### Documentation
 
 - Add the Engineering Log publication schedule
+- Schedule the graduated severity score post
 
 ### Features
 
