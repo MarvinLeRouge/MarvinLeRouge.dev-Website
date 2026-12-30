@@ -77,3 +77,5 @@
 - [ ] FEAT-035 - Publish the fixable CVEs insight
 - [ ] FEAT-036 - Publish the error tracking privacy insight
 - [ ] FEAT-037 - Publish the audit calibration milestone
+- [ ] FEAT-038 - Publish the graduated severity score insight
+- [x] DOCS-002 - Schedule the graduated severity score post
