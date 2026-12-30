@@ -71,7 +71,7 @@
 - [x] FEAT-030 - Publier l'enseignement sur la couverture par fichier
 - [x] CHORE-005 - Dater les publications du journal à leur jour de publication
 - [x] DOCS-001 - Ajouter le calendrier de publication du journal d'ingénierie
-- [ ] FEAT-032 - Publier le jalon sur le durcissement de la chaîne d'approvisionnement
+- [x] FEAT-032 - Publier le jalon sur le durcissement de la chaîne d'approvisionnement
 - [ ] FEAT-033 - Publier l'enseignement sur la reconstruction des images Docker
 - [ ] FEAT-034 - Publier l'enseignement sur le contrôle requis unique
 - [ ] FEAT-035 - Publier l'enseignement sur les CVE corrigeables

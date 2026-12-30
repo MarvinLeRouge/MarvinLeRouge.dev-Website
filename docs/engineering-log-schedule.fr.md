@@ -34,11 +34,11 @@ Les brouillons restent hors du dépôt jusqu'à leur publication.
 
 ## Suivi
 
-| Semaine | Statut    |
-| ------- | --------- |
-| 1       | planifiée |
-| 2       | planifiée |
-| 3       | planifiée |
-| 4       | planifiée |
-| 5       | planifiée |
-| 6       | planifiée |
+| Semaine | Statut                                       |
+| ------- | -------------------------------------------- |
+| 1       | publiée le 2026-12-30 (prévue le 2026-12-29) |
+| 2       | planifiée                                    |
+| 3       | planifiée                                    |
+| 4       | planifiée                                    |
+| 5       | planifiée                                    |
+| 6       | planifiée                                    |

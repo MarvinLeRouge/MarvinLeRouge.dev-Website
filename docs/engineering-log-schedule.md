@@ -34,11 +34,11 @@ The drafts are kept outside the repository until their publication.
 
 ## Status
 
-| Week | Status    |
-| ---- | --------- |
-| 1    | scheduled |
-| 2    | scheduled |
-| 3    | scheduled |
-| 4    | scheduled |
-| 5    | scheduled |
-| 6    | scheduled |
+| Week | Status                                           |
+| ---- | ------------------------------------------------ |
+| 1    | published on 2026-12-30 (planned for 2026-12-29) |
+| 2    | scheduled                                        |
+| 3    | scheduled                                        |
+| 4    | scheduled                                        |
+| 5    | scheduled                                        |
+| 6    | scheduled                                        |
