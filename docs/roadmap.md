@@ -71,7 +71,7 @@
 - [x] FEAT-030 - Publish the per-file coverage insight
 - [x] CHORE-005 - Date the log posts by their publication day
 - [x] DOCS-001 - Add the Engineering Log publication schedule
-- [ ] FEAT-032 - Publish the supply chain hardening milestone
+- [x] FEAT-032 - Publish the supply chain hardening milestone
 - [ ] FEAT-033 - Publish the Docker rebuild insight
 - [ ] FEAT-034 - Publish the single required check insight
 - [ ] FEAT-035 - Publish the fixable CVEs insight

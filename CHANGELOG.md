@@ -54,6 +54,7 @@ automatically from Conventional Commits history.
 - Publish the measurement scope insight
 - Publish the per-file coverage insight
 - Expand the per-file coverage insight
+- Publish the supply chain hardening milestone
 
 ### Miscellaneous
 
